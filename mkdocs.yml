@@ -1,0 +1,34 @@
+site_name: IINOT ESP32-S3 Solar Devboard Wiki
+site_description: Community documentation and test packages for the IINOT ESP32-S3 Solar Powered Devboard
+repo_url: https://github.com/samudraladinesh/IINOT-s-ESP32-S3-Boards
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: teal
+      accent: amber
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.integrate
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Board Overview: index.md
+  - Getting Started: getting-started.md
+  - GPIO / Pinout Reference: pinout.md
+  - Connectivity: connectivity.md
+  - Power & Charging: power.md
+  - Test Packages: testing.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - admonition
+  - toc:
+      permalink: true
