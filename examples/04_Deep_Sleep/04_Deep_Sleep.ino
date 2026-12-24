@@ -8,6 +8,7 @@
 
 #include <Arduino.h>
 #include "esp_sleep.h"
+#include <IINOT_BoardGuard.h>
 
 #define WAKE_INTERVAL_SECONDS 20
 RTC_DATA_ATTR int bootCount = 0;
@@ -16,6 +17,8 @@ void setup() {
   delay(1500); // rail stabilization delay
   Serial.begin(115200);
   delay(300);
+
+  IINOT_printBoardBanner();
 
   bootCount++;
   esp_sleep_wakeup_cause_t wakeReason = esp_sleep_get_wakeup_cause();

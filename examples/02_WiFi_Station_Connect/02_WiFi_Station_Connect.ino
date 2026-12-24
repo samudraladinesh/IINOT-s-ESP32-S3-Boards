@@ -5,13 +5,15 @@
 // on the same network can ping that IP.
 
 #include <WiFi.h>
+#include <IINOT_BoardGuard.h>
 
-const char* ssid = "AirFiber-Sensorsquad";
-const char* password = "31Ramana@";
+const char* ssid = "YOUR_SSID";
+const char* password = "YOUR_PASSWORD";
 
 void setup() {
   Serial.begin(115200);
   delay(1000);
+  IINOT_printBoardBanner();
   Serial.println("\n=== WI-FI STATION CONNECT TEST ===");
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password);

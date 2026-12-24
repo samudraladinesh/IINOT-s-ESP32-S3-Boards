@@ -5,6 +5,7 @@
 // Pass: your device's known address is reported.
 
 #include <Wire.h>
+#include <IINOT_BoardGuard.h>
 
 #define SDA_PIN 18  // IO18, J2 pin 9
 #define SCL_PIN 38  // IO38, J2 pin 11
@@ -12,6 +13,7 @@
 void setup() {
   Serial.begin(115200);
   delay(1000);
+  IINOT_printBoardBanner();
   Wire.begin(SDA_PIN, SCL_PIN);
   Serial.println("\n=== I2C BUS SCAN ===");
 

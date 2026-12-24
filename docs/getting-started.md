@@ -6,11 +6,36 @@ In Arduino IDE: **File > Preferences > Additional Board Manager URLs**, add Espr
 
 ## 2. Select the correct board profile — this step is easy to get wrong
 
-Go to **Tools > Board > esp32** and select **"ESP32S3 Dev Module"** specifically.
+You have two options here. **Option A is recommended** — it removes this step as a source of error entirely, instead of just documenting it.
+
+### Option A (recommended): install the IINOT board definition
+
+This repo ships an actual Arduino board definition for this hardware, under
+[`boards/iinot_esp32s3/`](https://github.com/samudraladinesh/IINOT-s-ESP32-S3-Boards/blob/main/boards/iinot_esp32s3/).
+Installing it (one-time, a few minutes — see
+[`boards/iinot_esp32s3/INSTALL.md`](https://github.com/samudraladinesh/IINOT-s-ESP32-S3-Boards/blob/main/boards/iinot_esp32s3/INSTALL.md))
+adds **"IINOT ESP32-S3 Devboard (N8R8)"** as its own entry in **Tools > Board >
+esp32**, with USB CDC On Boot, USB Mode, Flash Size, and PSRAM already set
+correctly as defaults — nothing in step 3 below to configure by hand, and
+Flash Size/PSRAM aren't even exposed as menus to get wrong, since they're
+fixed by this module's actual hardware.
+
+It also gives you `D0`–`D23` pin aliases matching this board's silkscreen
+(so `digitalWrite(D14, HIGH)` works instead of needing the raw GPIO number),
+and a companion library,
+[`IINOT_BoardGuard`](https://github.com/samudraladinesh/IINOT-s-ESP32-S3-Boards/blob/main/libraries/IINOT_BoardGuard/),
+that makes a sketch **fail to compile** with an explicit message if the wrong
+board profile is ever selected, instead of silently flashing with no serial
+output. All 8 example sketches below already use it.
+
+### Option B: configure the generic profile by hand
+
+If you'd rather not install a custom board definition, go to **Tools > Board
+> esp32** and select **"ESP32S3 Dev Module"** specifically.
 
 Do **not** leave the board on whatever generic/auto-detected entry Arduino IDE shows when it first sees the device (sometimes labeled something like "ESP32 Family Device"). That generic placeholder doesn't expose the chip-specific menu options this board needs, and the most common symptom is: **uploads work fine, but you never see anything in the Serial Monitor.** If that happens to you, this is almost certainly why — go back and explicitly pick ESP32S3 Dev Module.
 
-## 3. Set these Tools menu options
+## 3. Set these Tools menu options (Option B only — Option A sets these for you)
 
 Once ESP32S3 Dev Module is selected, several new submenus appear. Set:
 

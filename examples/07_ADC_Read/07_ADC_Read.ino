@@ -5,11 +5,14 @@
 // Run with Wi-Fi off - IO12 is on ADC2, which shares hardware with the
 // Wi-Fi driver and can read unreliably while the radio is active.
 
+#include <IINOT_BoardGuard.h>
+
 #define ADC_PIN 12  // IO12 / ADC2 channel, J2 pin 2 (D0)
 
 void setup() {
   Serial.begin(115200);
   delay(1000);
+  IINOT_printBoardBanner();
   Serial.println("\n=== ADC FUNCTIONAL TEST ===");
 }
 

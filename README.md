@@ -13,7 +13,22 @@ A custom carrier board for the ESP32-S3-WROOM-1U-N8R8 module, with on-board USB-
 - [Power & Charging](docs/power.md)
 - [Test Packages](docs/testing.md)
 - [Example Sketches](examples/)
+- [Board Definition (Arduino board profile install)](boards/iinot_esp32s3/INSTALL.md)
+- [IINOT_BoardGuard library](libraries/IINOT_BoardGuard/)
 - [Contributing](CONTRIBUTING.md)
+
+## Repo layout
+
+- `docs/` — the hobbyist wiki (published via GitHub Pages / MkDocs).
+- `examples/` — 8 standalone, buildable Arduino sketches, one per interface.
+- `boards/iinot_esp32s3/` — a real Arduino board definition for this
+  hardware (`boards.local.txt` + a `variants/iinot_esp32s3/pins_arduino.h`
+  with `D0`–`D23` aliases). Installing it adds "IINOT ESP32-S3 Devboard
+  (N8R8)" to Tools > Board with the correct USB/flash/PSRAM settings
+  already defaulted — see its `INSTALL.md`.
+- `libraries/IINOT_BoardGuard/` — a small companion Arduino library that
+  fails the build with an explicit message if the board definition above
+  isn't selected, instead of silently flashing with no serial output.
 
 ## For the hobbyist test group
 
@@ -21,5 +36,5 @@ You've been given one of 10 hand-assembled boards for independent testing. Start
 
 ## License
 
-Hardware design files: CERN-OHL-W v2 (Weakly Reciprocal Open Hardware License).
-Documentation and example firmware in this repository: MIT License (code/examples) and CC-BY-4.0 (documentation).
+Hardware design files: *(choose and state a hardware license here — CERN-OHL-S or CERN-OHL-W are common choices for open hardware; not yet finalized for this project)*.
+Documentation and example firmware in this repository: *(choose a license — MIT or CC-BY-4.0 are common choices; not yet finalized)*.

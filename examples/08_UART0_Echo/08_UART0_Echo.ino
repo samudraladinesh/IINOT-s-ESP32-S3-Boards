@@ -5,6 +5,11 @@
 // See docs/testing.md section 7.
 //
 // Pass: characters typed into the external adapter's terminal echo back.
+//
+// Note: this sketch deliberately never calls Serial.begin() (it only
+// uses Serial0/UART0) - the include below still gives you the
+// compile-time board-profile check, it just doesn't print a banner.
+#include <IINOT_BoardGuard.h>
 
 void setup() {
   Serial0.begin(115200, SERIAL_8N1, 44, 43); // RX=IO44, TX=IO43

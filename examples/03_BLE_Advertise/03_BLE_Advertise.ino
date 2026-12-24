@@ -8,6 +8,7 @@
 #include <BLEServer.h>
 #include <BLEUtils.h>
 #include <BLE2902.h>
+#include <IINOT_BoardGuard.h>
 
 #define SERVICE_UUID        "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
 #define CHARACTERISTIC_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
@@ -17,6 +18,7 @@ BLECharacteristic *pCharacteristic;
 void setup() {
   Serial.begin(115200);
   delay(1000);
+  IINOT_printBoardBanner();
   Serial.println("\n=== BLE ADVERTISE + GATT TEST ===");
 
   BLEDevice::init("IINOT-ESP32S3-TEST");

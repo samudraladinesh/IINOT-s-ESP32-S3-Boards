@@ -21,6 +21,12 @@ If you've used a XIAO ESP32-S3 before, most of what you know carries over direct
 | Debug | 4 exposed JTAG test pads (TP5-TP8) for an external probe |
 | User I/O | 1 user LED (D5), 2 buttons (BOOT / RESET), 2 charge-status LEDs (PGOOD, CHG) |
 
+## Board diagram
+
+![IINOT ESP32-S3 Devboard top-view pinout diagram, showing header J2 on the left and J3 on the right, each pin labeled with its D-number, GPIO number, and bus function or ADC channel](images/board-diagram-top.png)
+
+See the full [Pinout Reference](pinout.md) for the header tables this diagram summarizes, plus the board's bottom-view silkscreen diagram.
+
 ## Board blocks, at a glance
 
 - **J1** — USB-C connector. Carries USB_5V, D+/D- (through ESD protection and into the module's native USB pins), and the CC1/CC2 configuration channel.
