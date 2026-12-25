@@ -12,8 +12,8 @@ If you've used a XIAO ESP32-S3 before, most of what you know carries over direct
 | Flash | 8 MB Quad-SPI (integrated in module) |
 | PSRAM | 8 MB Octal PSRAM (integrated in module) |
 | USB | Native USB only — no UART-to-USB bridge chip on board |
-| Charging IC | TI BQ24075 — single-cell Li-ion linear charger with USB/solar power-path management |
-| Buck regulator | TI TPS62842 — steps BQ24075's system rail down to a regulated 3.3V |
+| Charging IC | Single-cell Li-ion linear charger with USB/solar power-path management |
+| Buck regulator | Steps the charger's system rail down to a regulated 3.3V |
 | Power inputs | USB-C (5V), solar panel input (diode-ORed with USB), single-cell Li-ion/LiPo battery |
 | Recommended battery capacity | Up to ~800 mAh (per board design annotation; confirm against your specific cell's charge-current tolerance before relying on this as a hard limit) |
 | Antenna | External 2.4 GHz antenna via U.FL connector (the "U" in WROOM-1U) |
@@ -30,12 +30,12 @@ See the full [Pinout Reference](pinout.md) for the header tables this diagram su
 ## Board blocks, at a glance
 
 - **J1** — USB-C connector. Carries USB_5V, D+/D- (through ESD protection and into the module's native USB pins), and the CC1/CC2 configuration channel.
-- **U2 (BQ24075)** — charges the battery from either USB_5V or the solar input (whichever is present, diode-ORed), and provides a regulated system output (`VCC_BQ`) downstream regardless of which source is active.
-- **U3 (TPS62842)** — bucks `VCC_BQ` down to the board's regulated 3.3V rail (`VCC3V3`) that powers the MCU and peripherals.
-- **U4 (USBLC6-2SC6)** — ESD protection on the USB D+/D- lines before they reach the module.
+- **U2 (charger IC)** — charges the battery from either USB_5V or the solar input (whichever is present, diode-ORed), and provides a regulated system output (`VCC_BQ`) downstream regardless of which source is active.
+- **U3 (buck regulator)** — bucks `VCC_BQ` down to the board's regulated 3.3V rail (`VCC3V3`) that powers the MCU and peripherals.
+- **U4 (ESD protection IC)** — ESD protection on the USB D+/D- lines before they reach the module.
 - **J2 / J3** — the GPIO expansion headers; see the [Pinout Reference](pinout.md) for the full signal list.
 - **SW1 / SW2** — BOOT and RESET buttons for manual bootloader entry and reset.
-- **D1 / D2** — CHG and PGOOD status LEDs, driven directly by the BQ24075.
+- **D1 / D2** — CHG and PGOOD status LEDs, driven directly by the charger IC.
 - **D5** — a general-purpose user LED on IO2, free for your own sketches to use.
 - **TP5-TP8** — JTAG test pads (MTMS/MTDI/MTDO/MTCK) for hardware debugging.
 

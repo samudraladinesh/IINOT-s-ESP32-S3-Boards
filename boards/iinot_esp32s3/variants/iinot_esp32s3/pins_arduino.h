@@ -33,10 +33,10 @@
 // devkit variant this file is based on) there is no PIN_RGB_LED /
 // rgbLedWrite() support here.
 //
-//   D1 (red)   - charger CHG* status, driven directly by the BQ24075
+//   D1 (red)   - charger CHG* status, driven directly by the onboard
 //                charge-management IC. NOT connected to any MCU GPIO.
 //   D2 (blue)  - charger PGOOD* status, driven directly by the
-//                BQ24075. NOT connected to any MCU GPIO either.
+//                charge-management IC. NOT connected to any MCU GPIO either.
 //   D5 (green) - general-purpose "user" LED, the only one of the
 //                three the firmware can actually control. Driven by
 //                GPIO2 (shared with header pin J2.14 / D12 below).
